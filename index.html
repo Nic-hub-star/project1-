@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whitepace - Project Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            width: 100%;
+            padding: 20px 5%;
+            background-color: #043873;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            color: white;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            color: white;
+            font-size: 16px;
+        }
+
+        .nav-links > div {
+            cursor: pointer;
+        }
+
+        .login-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .login-btn, .try-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .login-btn {
+            background-color: #FFE492;
+            color: #043873;
+        }
+
+        .try-btn {
+            background-color: #4F9CF9;
+            color: white;
+        }
+
+        .hero {
+            background-color: #043873;
+            padding: 80px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            min-height: 500px;
+        }
+
+        .hero-text {
+            flex: 1;
+            color: white;
+            max-width: 600px;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .hero-image {
+            flex: 1;
+            background-color: #C4DEFD;
+            height: 400px;
+            
+            max-width: 500px;
+        }
+
+        .feature-section {
+            padding: 80px 5%;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .feature-section.light {
+            background-color: #f5f7fa;
+        }
+
+        .feature-section.dark {
+            background-color: #043873;
+            color: white;
+        }
+
+        .feature-content {
+            flex: 1;
+        }
+
+        .feature-content h2 {
+            font-size: 42px;
+            margin-bottom: 24px;
+        }
+
+        .feature-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+
+        .feature-image {
+            flex: 1;
+            height: 350px;
+            background-color: #C4DEFD;
+            
+        }
+
+        .pricing-section {
+            padding: 80px 5%;
+            background-color: white;
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .pricing-header h2 {
+            font-size: 42px;
+            margin-bottom: 16px;
+        }
+
+        .pricing-header p {
+            font-size: 16px;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pricing-cards {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .pricing-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 40px 30px;
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+        }
+
+        .pricing-card.featured {
+            background-color: #043873;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .pricing-card h3 {
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        .pricing-card .price {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .pricing-card .price.highlight {
+            color: #FFE492;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin: 24px 0;
+        }
+
+        .pricing-card ul li {
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .pricing-card button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4F9CF9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 24px;
+        }
+
+        .sponsors {
+            padding: 60px 5%;
+            text-align: center;
+            border: 2px solid #FFE492;
+        }
+
+        .sponsors h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+        }
+
+        .sponsor-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .sponsor-logo {
+            width: 120px;
+            height: 60px;
+            background-color: #e0e0e0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #666;
+        }
+
+  
+        .testimonials-section {
+            padding: 80px 5%;
+            background-color: #f5f7fa;
+        }
+
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .testimonials-header h2 {
+            font-size: 42px;
+        }
+
+        .testimonials-grid {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+        }
+
+        .testimonial-card.featured {
+            background-color: #4F9CF9;
+            color: white;
+        }
+
+        .quote {
+            font-size: 48px;
+            color: #043873;
+            line-height: 1;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-card.featured .quote {
+            color: white;
+        }
+
+        .testimonial-text {
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #ddd;
+        }
+
+        .author-info h4 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .author-info p {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .testimonial-card.featured .author-info p {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .footer {
+            background-color: #043873;
+            padding: 60px 5%;
+            color: white;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .footer-column p, .footer-column a {
+            font-size: 14px;
+            line-height: 2;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+        }
+
+        .footer-column button {
+            margin-top: 16px;
+            padding: 10px 20px;
+            background-color: #4F9CF9;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 1024px) {
+            .hero, .feature-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-text h1, .feature-content h2 {
+                font-size: 36px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .login-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .hero-text h1 {
+                font-size: 32px;
+            }
+
+            .feature-content h2 {
+                font-size: 28px;
+            }
+
+            .pricing-header h2, .testimonials-header h2 {
+                font-size: 32px;
+            }
+
+            .hero, .feature-section, .pricing-section, .testimonials-section {
+                padding: 60px 5%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text h1 {
+                font-size: 28px;
+            }
+
+            .feature-content h2 {
+                font-size: 24px;
+            }
+
+            .pricing-card, .testimonial-card {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <h1>whitepace</h1>
+        </div>
+        <div class="nav-links">
+            <div>Product</div>
+            <div>Solution</div>
+            <div>Resources</div>
+            <div>Pricing</div>
+        </div>
+        <div class="login-buttons">
+            <button class="login-btn">Login</button>
+            <button class="try-btn">Try Whitepace Free →</button>
+        </div>
+    </nav>
+
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Get More Done with whitepace</h1>
+            <p>Project Management Software that enables your team to collaborate, plan, analyze and manage everyday tasks</p>
+            <button class="try-btn">Try Whitepace Free →</button>
+        </div>
+        <div class="hero-image"></div>
+    </section>
+
+    
+    <section class="feature-section light">
+        <div class="feature-content">
+            <h2>Project Management</h2>
+            <p>Images, videos, PDFs and audio files are supported. Create math expressions and diagrams directly from the app. Take photos with the mobile app and save them to a note.</p>
+            <button class="try-btn">Get Started →</button>
+        </div>
+        <div class="feature-image"></div>
+    </section>
+
+    <!-- Extension Section -->
+    <section class="feature-section dark">
+        <div class="feature-content">
+            <h2>Use as Extension</h2>
+            <p>Use the web clipper extension, available on Chrome and Firefox, to save web pages or take screenshots as notes.</p>
+            <button class="try-btn">Let's Go →</button>
+        </div>
+        <div class="feature-image"></div>
+    </section>
+
+
+    <section class="pricing-section">
+        <div class="pricing-header">
+            <h2>Choose Your Plan</h2>
+            <p>Whether you want to get organized, keep your personal life on track, or boost workplace productivity, Evernote has the right plan for you.</p>
+        </div>
+        <div class="pricing-cards">
+            <div class="pricing-card">
+                <h3>Free</h3>
+                <div class="price">$0</div>
+                <p>Capture ideas and find them quickly</p>
+                <ul>
+                    <li>✓ Sync unlimited devices</li>
+                    <li>✓ 10 GB monthly uploads</li>
+                    <li>✓ 200 MB max note size</li>
+                    <li>✓ Customize dashboard</li>
+                    <li>✓ Connect Google Calendar</li>
+                    <li>✓ Add reminders</li>
+                </ul>
+                <button>Get Started</button>
+            </div>
+
+            <div class="pricing-card featured">
+                <h3>Personal</h3>
+                <div class="price highlight">$11.99</div>
+                <p>Keep home and family on track</p>
+                <ul>
+                    <li>✓ Sync unlimited devices</li>
+                    <li>✓ 10 GB monthly uploads</li>
+                    <li>✓ 200 MB max note size</li>
+                    <li>✓ Customize dashboard</li>
+                    <li>✓ Connect Google Calendar</li>
+                    <li>✓ Add reminders</li>
+                </ul>
+                <button>Get Started</button>
+            </div>
+
+            <div class="pricing-card">
+                <h3>Organization</h3>
+                <div class="price">$49.99</div>
+                <p>Capture ideas and find them quickly</p>
+                <ul>
+                    <li>✓ Sync unlimited devices</li>
+                    <li>✓ 10 GB monthly uploads</li>
+                    <li>✓ 200 MB max note size</li>
+                    <li>✓ Customize dashboard</li>
+                    <li>✓ Connect Google Calendar</li>
+                    <li>✓ Add reminders</li>
+                </ul>
+                <button>Get Started</button>
+            </div>
+        </div>
+    </section>
+
+ 
+    <section class="sponsors">
+        <h2>Our Sponsors</h2>
+        <div class="sponsor-logos">
+            <div class="sponsor-logo">Apple</div>
+            <div class="sponsor-logo">Microsoft</div>
+            <div class="sponsor-logo">Slack</div>
+            <div class="sponsor-logo">Google</div>
+        </div>
+    </section>
+
+    <section class="testimonials-section">
+        <div class="testimonials-header">
+            <h2>What Our Clients Says</h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="quote">"</div>
+                <p class="testimonial-text">Whitepace is designed as a collaboration tool for businesses that is a full project management solution.</p>
+                <div class="author">
+                    <div class="author-img"></div>
+                    <div class="author-info">
+                        <h4>Oberon Shaw, MCH</h4>
+                        <p>Head of Talent Acquisition</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card featured">
+                <div class="quote">"</div>
+                <p class="testimonial-text">Whitepace is designed as a collaboration tool for businesses that is a full project management solution.</p>
+                <div class="author">
+                    <div class="author-img"></div>
+                    <div class="author-info">
+                        <h4>Oberon Shaw, MCH</h4>
+                        <p>Head of Talent Acquisition</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card featured">
+                <div class="quote">"</div>
+                <p class="testimonial-text">Whitepace is designed as a collaboration tool for businesses that is a full project management solution.</p>
+                <div class="author">
+                    <div class="author-img"></div>
+                    <div class="author-info">
+                        <h4>Oberon Shaw, MCH</h4>
+                        <p>Head of Talent Acquisition</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>whitepace</h3>
+                <p>Whitepace was created for the new ways we live and work. We make a better workspace around the world</p>
+            </div>
+            <div class="footer-column">
+                <h3>Product</h3>
+                <a href="#">Overview</a>
+                <a href="#">Pricing</a>
+                <a href="#">Customer stories</a>
+            </div>
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <a href="#">Blog</a>
+                <a href="#">Guides & tutorials</a>
+                <a href="#">Help center</a>
+            </div>
+            <div class="footer-column">
+                <h3>Company</h3>
+                <a href="#">About us</a>
+                <a href="#">Careers</a>
+                <a href="#">Media kit</a>
+            </div>
+            <div class="footer-column">
+                <h3>Try It Today</h3>
+                <p>Get started for free. Add your whole team as your needs grow.</p>
+                <button>Start Today →</button>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

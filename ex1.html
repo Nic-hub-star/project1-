@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+<style>
+*{
+            margin: 0;
+            padding: 0;
+        }
+
+        .main-container {
+            width: 100%;
+            height: 100vh;
+            background-color: #043873;
+
+            display: flex;
+            gap: 50px;
+            flex-direction: column;
+
+        }
+
+        .navbar {
+            width: 100%;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+
+        }
+
+        .logo h1 {
+            color: white;
+            font-size: 30px;
+            font-weight: 700;
+            font-family:'Times New Roman', Times, serif;
+        }
+
+        .values {
+            width: 40%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            color: white;
+            font-size: 18px;
+            font-weight: 500;
+            font-family: DM Sans;
+        }
+
+        img {
+            width: 10px;
+            height: 10px;
+            margin-left: 5px;
+            color: white;
+        }
+
+        .login {
+            width: 20%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+
+        }
+
+        .login-btn {
+            width: 80px;
+            height: 40px;
+            background-color: #FFE492;
+            border-radius: 10px
+        }
+
+        .Try-whitepace {
+            width: 150px;
+            height: 40px;
+            background-color: #4F9CF9;
+            border-radius: 10px;
+        }
+
+        .first-page, .First-page {
+            /* allow either spelling in HTML; prefer lower-case .first-page */
+            width: 100%;
+            height: auto;
+            gap: 1px;
+            display: flex;
+            justify-content: space-between; /* keep text left and image right */
+            align-items: center;
+            flex-direction: row; /* ensure text and image sit side-by-side */
+
+        }
+
+        .text {
+            width: 40%;
+            height: auto;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            margin-top: 0; /* remove extra top margin so vertical centering works */
+
+            font-family: 'Times New Roman', Times, serif;
+            gap: 20px;
+
+        }
+
+        .text h1 {
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .text h4 {
+            font-size: 10px;
+            font-weight: 300;
+        }
+
+        .text button {
+            width: 150px;
+            height: 40px;
+            background-color: #4F9CF9;
+            color: white;
+            border-radius: 10px;
+        }
+
+        .main-img {
+            width: 300px;
+            height: 300px;
+            background-color: #C4DEFD;
+            margin-top: 0;
+            padding-left: 300px;
+            margin-right: 100px;
+            
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            /* keep it to the right of the .text by default due to .first-page flex row */
+        }
+
+        .main-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Responsive: stack text above image on narrow viewports */
+        @media (max-width: 700px) {
+            .first-page, .First-page {
+                flex-direction: column;
+                gap: 20px;
+                align-items: stretch;
+            }
+            .text {
+                width: 100%;
+                padding: 20px;
+                text-align: left;
+            }
+            .main-img {
+                width: 100%;
+                height: 220px;
+            }
+        }
+        
+        /* Second container below the main container */
+        .second-container {
+            width: auto; /* fills available horizontal space */
+            height: 600px; /* requested fixed height */
+            background-color: #f2f4f8; /* subtle contrasting background */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .second-container .container-inner {
+            max-width: 1200px;
+            width: 100%;
+            padding: 40px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        .container-inner .inner-wrap {
+            display: flex;
+            gap: 20px;
+            align-items: stretch;
+            justify-content: space-between;
+        }
+        
+        
+
+        .inner-left, .inner-right {
+            flex: 1 1 0;
+            min-height: 300px;
+            padding: 20px;
+            box-sizing: border-box;
+           
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .inner-left {
+            background-color: white; /* white */
+            border: 1px solid white;
+        }
+
+        .inner-right {
+            background-color: white; /* orange */
+            color: white;
+            position: relative; /* for absolute-positioned button */
+            overflow: visible;
+        }
+
+        .inner-right .right-paragraph {
+            position: relative;
+            z-index: 2; /* keep paragraph above the button */
+            margin: 0 auto;
+        }
+
+        .inner-right .get-started {
+            position: absolute;
+            left: 50%;
+            top: 60%;
+            transform: translate(-50%, -50%);
+            z-index: 1; /* behind the paragraph */
+            padding: 12px 22px;
+            border-radius: 6px;
+            border: none;
+            background: white;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            opacity: 0.95;
+        }
+
+        @media (max-width: 800px) {
+            .container-inner .inner-wrap {
+                flex-direction: column;
+            }
+        }
+        .container-inner{
+            height: 400px;
+            width: 800px;
+        
+
+        }
+        .Third-container {
+            width: auto; 
+            height: 600px; 
+            background-color: #043873; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .Third-container .container-inner {
+            max-width: 1200px;
+            width: 100%;
+            padding: 40px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        .container-inner .inner-wrap {
+            display: flex;
+            gap: 20px;
+            align-items: stretch;
+            justify-content: space-between;
+        }
+        
+
+        .inner-left, .inner-right {
+            flex: 1 1 0;
+            min-height: 300px;
+            padding: 20px;
+            box-sizing: border-box;
+           
+           
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .inner-Right {
+            background-color: #043873; /* white */
+            border: 1px solid #043873;
+            
+        }
+
+        .inner-right {
+            background-color: #C4DEFD; /* orange */
+            color: white;
+            position: relative; /* for absolute-positioned button */
+            overflow: visible;
+            margin-left: 50px;
+        }
+
+        .inner-right .right-paragraph {
+            position: relative;
+            z-index: 2; /* keep paragraph above the button */
+            margin: 0 auto;
+        }
+
+        .inner-right .get-started {
+            position: absolute;
+            left: 50%;
+            top: 60%;
+            transform: translate(-50%, -50%);
+            z-index: 1; /* behind the paragraph */
+            padding: 12px 22px;
+            border-radius: 6px;
+            border: none;
+            background: #000000;
+            color: #73b4e8;
+            font-weight: 600;
+            cursor: pointer;
+            opacity: 0.95;
+        }
+
+        @media (max-width: 800px) {
+            .container-inner .inner-wrap {
+                flex-direction: column;
+            }
+        }
+        .container-inner{
+            height: 400px;
+            width: 800px;
+          
+        }
+        .Forth-container {
+            width: auto; 
+            height: 800px; 
+            background-color: white; 
+            border: 2px solid white;
+        }
+        .inner-box{
+            height: 100px;
+            width: 900px;
+            background-color: white;
+            border: 2px solid white;
+            margin-top: 50px;
+            margin-left: 200px;
+            
+        }
+        .fix-box{
+            height: 400px;
+            width: 900px;
+            border: 2px solid black;
+            margin-left: 200px;
+            margin-top: 100px;
+            display: flex;
+            gap: 20px;
+            border-radius: 10px;
+        }
+        .boxer{
+            height: 400px;
+            width: 290px;
+            gap: 10px;
+            
+        
+        }
+        .boxer2{
+            height: 470px;
+            width: 290px;
+            gap: 10px;
+            border: 2px solid black;
+            background-color: #043873;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            border-radius: 10px;
+            
+            position: relative;
+            transform: translateY(-30px);
+            
+          
+        }
+        .fire{
+            height: 100px;
+            width: 270px;
+            
+            margin-top: 10px;
+            margin-bottom: 90px;
+        }
+        .fire2{
+            height: 200px;
+            width: 270px;
+            
+            margin-bottom: 60px;
+            
+        }
+        .firebase{
+            height: 300px;
+            width: 270px;
+            border: 2px solid white;
+            margin-top: 50px;
+        }
+        .boxer3{
+            height: 300px;
+            width: 290px;
+            gap: 10px;
+            border: 2px solid white;
+            margin-top: 10px;
+        }
+        .boxer1{
+            height: 300px;
+            width: 290px;
+            gap: 10px;
+            border: 2px solid white;
+            margin-top: 10px;
+        }
+        .Try{
+            height: 300px;
+            width: auto;
+            border: 2px solid goldenrod;
+            display: flex;
+            
+            justify-content: center;
+            flex-direction: column;
+
+        }
+        .object{
+            height: 80px;
+            width: 600px;
+            border: 2px solid white;
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 350px;
+        }
+         .object1{
+            height: 80px;
+            width: 600px;
+            border: 2px solid rgb(1, 1, 1);
+            margin-top: 30px;
+            margin-left: 350px;
+            
+        }
+      .six{
+        height: 500px;
+        width: auto;
+        border: 2px solid white;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+         
+        
+      }
+    
+      .testimonial-card{
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        margin: 10px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 200px;
+        width: 200px;
+      }
+     .container4-inner{
+        border: 2px solid white;
+     }
+    .header2{
+        height: 100px;
+        width: 700px;
+        border: 2px solid white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 30px;
+        margin-left: 70px;
+      }
+      .testimonials{
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+      }
+      .testimonial-card.blue{
+        background: #4F9CF9;
+      }
+      .quote-icon{
+        font-size: 30px;
+        color: #043873;
+        margin-bottom: 10px;
+      }
+      .testimonial-text{
+        font-size: 14px;
+        color: white;
+        margin-bottom: 15px;
+      }
+      .testimonial-text2{
+        font-size: 14px;
+        color: black;
+        margin-bottom: 15px;
+      }
+      .author{
+        display: flex;
+        align-items: center;
+      }
+      .author-img{
+        border-radius: 50%;
+        margin-right: 10px;
+      }
+      .author-info h3{
+        margin: 0;
+        font-size: 16px;
+        color: #000;
+      }
+      .author-info p{
+        margin: 0;
+        font-size: 12px;
+        color: #666;
+      } 
+        .fotter{
+            height: 200px;
+            width: auto;
+           
+            background-color: #043873;
+            margin-top: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .footerX{
+            height: 150px;
+            width: 900px;
+            
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .infooter{
+            height: 150px;
+            width: 150px;
+            
+            background-color: #043873;
+        }
+        .infooter1{
+            height: 100px;
+            width: 200px;
+            border: 2px solid black;
+            background-color: #043873;
+            margin-left: 20px;
+        }
+        .infooter2{
+            height: 150px;
+            width: 200px;
+            border: 2px solid black;
+            background-color: #043873;
+            margin-left: 10px;
+        }
+        .text{
+            
+            margin-left: 40px;
+        }
+    </style>
+</head>
+
+<body>
+   
+
+    <div class="main-container">
+        <div class="navbar">
+
+            <div class="logo">
+                <h1>
+                    <img style="width: 20px; height: 20px;" src="img/Logo Icon.png" alt="">
+                    whitepace
+                </h1>
+            </div>
+            <div class="values">
+                <div class="product">
+                    Product
+                    <img src="img/Vector.png">
+                </div>
+                <div class="solution">
+                    Solution
+                    <img src="img/Vector.png">
+
+                </div>
+                <div class="resources">
+                    Resources
+                    <img src="img/Vector.png">
+
+                </div>
+                <div class="pricing">
+                    Pricing
+                    <img src="img/Vector.png">
+
+                </div>
+            </div>
+            <div class="login">
+                <button class="login-btn">Login</button>
+                <button class="Try-whitepace">Try whitepace Free
+                    <img src="img/Group 212.png" alt="">
+                </button>
+            </div>
+
+        </div>
+    <div class="first-page">
+            <div class="text">
+                <div>
+
+                    <h1>
+                        Get More Done with whitepace
+                    </h1>
+                </div>
+                <div>
+
+                    <h4>
+                        Project Management Software that enables your team to collaborate, plan,analyze and manage
+                        everyday tasks
+                    </h4>
+                </div>
+                <div>
+                    <button>
+                        Try whitepace Free
+                        <img src="img/Group 212.png" alt="">
+                    </button>
+                </div>
+            </div>
+            <div class="main-img">
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- New container  -->
+    <div class="second-container">
+        <div class="container-inner">
+                <div class="inner-wrap">
+                    <div class="inner-left">
+                        <div>
+                            <h1>Project</h1>
+                            <h1>Management</h1>
+                            
+                            <p style="max-width:360px; margin:0 auto;">images, videos, PDFs and audio files are supported. Create math expressions and diagrams directly from the app. Take photos with the mobile app and save them to a note.</p>
+                         <button class="Try-whitepace">Get Started
+                    <img src="img/Group 212.png" alt="">
+                </button>
+                        </div>
+                        
+                    </div>
+                     
+                    <div class="inner-right">
+                    
+                            
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+    <!-- End of new container -->
+     <div class="Third-container">
+        <div class="container-inner">
+                <div class="inner-wrap">
+                    <div class="inner-Right">
+                        <div>
+                            <h1 style="color: white;padding-top: 60px;">Use as Extension</h1>
+                            
+                            
+                            <p style="color: white; ">Use the web clipper extension, available on Chrome and Firefox, </p><p style="color: white; margin-bottom: 30px;">to save web pages or take screenshots as notes.</p>
+                         <button class="Try-whitepace" >Let's Go
+                    <img src="img/Group 212.png" alt="">
+                </button>
+                        </div>
+                        
+                    </div>
+                     
+                    <div class="inner-right">
+                    
+                            
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+    <!--new container-->
+    <div class="Forth-container">
+        <div class="inner-box">
+               <h1 style="display: flex;align-items: center;justify-content: center;">Choose Your Plan</h1>
+               <p style="margin-left: 50px;padding-top: 20px;">Whether you want to get organized, keep your personal life on track, or boost workplace productivity, Evernote has the right plan for you.</p>
+            </div>
+            <div class="fix-box">
+                <div class="boxer1">
+                     <div class="firebase">
+                        <h1 style="margin-bottom: 20px;">Free</h1>
+<h1 style="margin-bottom: 10px;">$0</h1>
+<p>Capture ideas and find them quickly</p>
+<p>Sync unlimited devices</p>
+<p>10 GB monthly uploads</p>
+<p>200 MB max. note size</p>
+<p>Customize Home dashboard and access extra widgets</p>
+<p>Connect primary Google Calendar account</p>
+<p>Add due dates, reminders, and notifications to your tasks</p>
+ 
+<button style="margin-top: 30px;">Get Started</button>
+                    </div>
+                </div>
+                <div class="boxer2">
+                    <div class="fire">
+                        <h1 style="color: white;margin-bottom: 5px;">Personal</h1>
+                        <h1 style="color: #FFE492;margin-bottom: 5px;">$11.99</h1>
+                        <p style="color: white;">Keep home and family on track</p>
+                    </div>
+                    <div class="fire2">
+                        <p>
+                            <ul style="color: white;margin-left: 5px;">
+                                Sync unlimited devices</li>
+                                10 GB monthly uploads</li>
+                                200 MB max. note size</li>
+                                Customize Home dashboard and access extra widgets</li>
+                                 Connect primary Google Calendar account</li>
+                                 Add due dates, reminders, and notifications to your tasks</li>
+                           <button style=" background-color: #4F9CF9;border-radius: 3px;height: 30px;width: auto;margin-top: 40px;">Get Started</button>
+                                </ul>
+                        </p>
+                         </div>
+                   
+                    
+                </div>
+                <div class="boxer3">
+                    <div class="firebase">
+                        <h1 style="margin-bottom: 20px;">Organization</h1>
+<h1 style="margin-bottom: 10px;">$49.99</h1>
+<p>Capture ideas and find them quickly</p>
+<p>Sync unlimited devices</p>
+<p>10 GB monthly uploads</p>
+<p>200 MB max. note size</p>
+<p>Customize Home dashboard and access extra widgets</p>
+<p>Connect primary Google Calendar account</p>
+<p>Add due dates, reminders, and notifications to your tasks</p>
+ 
+<button style="margin-top: 30px;">Get Started</button>
+                    </div>
+                </div>
+
+            </div>
+
+    </div>
+    <!--fifth container-->
+    <div class="Try">
+           <div class="object">
+            <h1 style="">Our sponsors</h1>
+           </div>
+              <div class="object1">
+                <img src="Screenshot 2025-10-11 234200.jpg" alt="apple">
+                <img src="slack.jpg" alt="">
+                <img src="microsoft.jpg" alt="">
+                <img src="google.jpg" alt="">
+                
+
+              </div>
+    </div>
+    <!--sixth container-->
+    <div class="six">
+           
+            
+     <div class="container4-inner">
+        <div class="header2">
+            <h1>What Our Clients Says</h1>
+        </div>
+
+        
+
+        <div class="testimonials">
+            <div class="testimonial-card">
+                <div class="quote-icon">"</div>
+                <div class="testimonial-text2">
+                    Whitepate is designed as a collaboration tool for businesses that is a full project management solution.
+                </div>
+                <div class="author">
+                    <img src="https://via.placeholder.com/70/ff6b6b/ffffff?text=OS" alt="Oberon Shaw" class="author-img">
+                    <div class="author-info">
+                    
+                        <h3>Oberon Shaw, MCH</h3>
+                        <p>Head of Talent Acquisition, North America</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="testimonial-card blue">
+                <div class="quote-icon">"</div>
+                <div class="testimonial-text">
+                    Whitepate is designed as a collaboration tool for businesses that is a full project management solution.
+                </div>
+                <div class="author">
+                    <img src="https://via.placeholder.com/70/4ecdc4/ffffff?text=OS" alt="Oberon Shaw" class="author-img">
+                    <div class="author-info">
+                        <h3 style="color: #043873;">Oberon Shaw, MCH</h3>
+                        <p style="color: white;">Head of Talent Acquisition, North America</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card blue">
+                <div class="quote-icon">"</div>
+                <div class="testimonial-text">
+                    Whitepate is designed as a collaboration tool for businesses that is a full project management solution.
+                </div>
+                <div class="author">
+                    <img src="https://via.placeholder.com/70/ff6b9d/ffffff?text=OS" alt="Oberon Shaw" class="author-img">
+                    <div class="author-info">
+                        <h3 style="color: #043873;">Oberon Shaw, MCH</h3>
+                        <p style="color: white;">Head of Talent Acquisition, North America</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+          
+    </div>
+    </div>
+    <!--footer-->
+    <div class="fotter">
+        <div class="footerX">
+            <div class="infooter">
+                <h1 style="color: white; font-size: 20px;margin-top: 10px;">whitepace</h1>
+                <p style="color: white; font-size: 15px; margin-top: 20px;">whitepace was created for the new ways we live and work. We make a better workspace around the world</p>
+            </div>
+            <div class="infooter">
+                <h3 style="color: white; font-size: 20px; margin-top: 20px;">Product</h3>
+                <p style="color: white; font-size: 15px; margin-top: 10px;">Overview</p>
+                <p style="color: white; font-size: 15px; margin-top: 10px;">Pricing</p>
+                <p style="color: white; font-size: 15px; margin-top: 10px;">Customer stories</p>
+               
+            </div>
+            <div class="infooter">
+                <h3 style="color: white; font-size: 20px; margin-top: 20px;">Resources</h3>
+                <p style="color: white; font-size: 15px; margin-top: 10px;">Blog</p>
+                <p style="color: white; font-size: 15px; margin-top: 10px;">Guides & tutorial</p>
+                <p style="color: white; font-size: 15px; margin-top: 10px;">Help center</p>
+               
+            </div>
+            <div class="infooter">
+                <h3 style="color: white; font-size: 20px; margin-top: 20px;">Company</h3>
+                <p style="color: white; font-size: 15px; margin-top: 10px;">About us</p>
+                <p style="color: white; font-size: 15px; margin-top: 10px;">Careers</p>
+                <p style="color: white; font-size: 15px; margin-top: 10px;">Media kit</p>
+            </div>
+            <div class="infooter">
+                <h2 style="color: white; font-size: 20px; margin-top: 20px;">Try It Today</h2>
+                <p style="color: white; font-size: 15px; margin-top: 10px;">Get started for free.
+Add your whole team as your needs grow.</p>
+                <button style=" background-color: #4F9CF9;border-radius: 5px;height: 30px;width: auto;margin-top: 10px;">Start Today -></button>
+                 </div>
+        </div>
+
+    </div>
+
+
+
+    

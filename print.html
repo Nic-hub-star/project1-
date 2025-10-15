@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+<style>
+*{
+            margin: 0;
+            padding: 0;
+        }
+
+        .main-container {
+            width: 100%;
+            height: 100vh;
+            background-color: #043873;
+
+            display: flex;
+            gap: 50px;
+            flex-direction: column;
+
+        }
+
+        .navbar {
+            width: 100%;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+
+        }
+
+        .logo h1 {
+            color: white;
+            font-size: 30px;
+            font-weight: 700;
+            font-family:'Times New Roman', Times, serif;
+        }
+
+        .values {
+            width: 40%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            color: white;
+            font-size: 18px;
+            font-weight: 500;
+            font-family: DM Sans;
+        }
+
+        img {
+            width: 10px;
+            height: 10px;
+            margin-left: 5px;
+            color: white;
+        }
+
+        .login {
+            width: 20%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+
+        }
+
+        .login-btn {
+            width: 80px;
+            height: 40px;
+            background-color: #FFE492;
+            border-radius: 10px
+        }
+
+        .Try-whitepace {
+            width: 150px;
+            height: 40px;
+            background-color: #4F9CF9;
+            border-radius: 10px;
+        }
+
+        .first-page, .First-page {
+            /* allow either spelling in HTML; prefer lower-case .first-page */
+            width: 100%;
+            height: auto;
+            gap: 1px;
+            display: flex;
+            justify-content: space-between; /* keep text left and image right */
+            align-items: center;
+            flex-direction: row; /* ensure text and image sit side-by-side */
+
+        }
+
+        .text {
+            width: 40%;
+            height: auto;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            margin-top: 0; /* remove extra top margin so vertical centering works */
+
+            font-family: 'Times New Roman', Times, serif;
+            gap: 20px;
+
+        }
+
+        .text h1 {
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .text h4 {
+            font-size: 10px;
+            font-weight: 300;
+        }
+
+        .text button {
+            width: 150px;
+            height: 40px;
+            background-color: #4F9CF9;
+            color: white;
+            border-radius: 10px;
+        }
+
+        .main-img {
+            width: 300px;
+            height: 300px;
+            background-color: #C4DEFD;
+            margin-top: 0;
+            padding-left: 300px;
+            margin-right: 100px;
+            
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            /* keep it to the right of the .text by default due to .first-page flex row */
+        }
+
+        .main-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Responsive: stack text above image on narrow viewports */
+        @media (max-width: 700px) {
+            .first-page, .First-page {
+                flex-direction: column;
+                gap: 20px;
+                align-items: stretch;
+            }
+            .text {
+                width: 100%;
+                padding: 20px;
+                text-align: left;
+            }
+            .main-img {
+                width: 100%;
+                height: 220px;
+            }
+        }
+        
+        /* Second container below the main container */
+        .second-container {
+            width: auto; /* fills available horizontal space */
+            height: 600px; /* requested fixed height */
+            background-color: #f2f4f8; /* subtle contrasting background */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .second-container .container-inner {
+            max-width: 1200px;
+            width: 100%;
+            padding: 40px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        .container-inner .inner-wrap {
+            display: flex;
+            gap: 20px;
+            align-items: stretch;
+            justify-content: space-between;
+        }
+        
+        
+
+        .inner-left, .inner-right {
+            flex: 1 1 0;
+            min-height: 300px;
+            padding: 20px;
+            box-sizing: border-box;
+           
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .inner-left {
+            background-color: white; /* white */
+            border: 1px solid white;
+        }
+
+        .inner-right {
+            background-color: white; /* orange */
+            color: white;
+            position: relative; /* for absolute-positioned button */
+            overflow: visible;
+        }
+
+        .inner-right .right-paragraph {
+            position: relative;
+            z-index: 2; /* keep paragraph above the button */
+            margin: 0 auto;
+        }
+
+        .inner-right .get-started {
+            position: absolute;
+            left: 50%;
+            top: 60%;
+            transform: translate(-50%, -50%);
+            z-index: 1; /* behind the paragraph */
+            padding: 12px 22px;
+            border-radius: 6px;
+            border: none;
+            background: white;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            opacity: 0.95;
+        }
+
+        @media (max-width: 800px) {
+            .container-inner .inner-wrap {
+                flex-direction: column;
+            }
+        }
+        .container-inner{
+            height: 400px;
+            width: 800px;
+        
+
+        }
+        .Third-container {
+            width: auto; 
+            height: 600px; 
+            background-color: #043873; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .Third-container .container-inner {
+            max-width: 1200px;
+            width: 100%;
+            padding: 40px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        .container-inner .inner-wrap {
+            display: flex;
+            gap: 20px;
+            align-items: stretch;
+            justify-content: space-between;
+        }
+        
+
+        .inner-left, .inner-right {
+            flex: 1 1 0;
+            min-height: 300px;
+            padding: 20px;
+            box-sizing: border-box;
+           
+           
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .inner-Right {
+            background-color: #043873; /* white */
+            border: 1px solid #043873;
+            
+        }
+
+        .inner-right {
+            background-color: #C4DEFD; /* orange */
+            color: white;
+            position: relative; /* for absolute-positioned button */
+            overflow: visible;
+            margin-left: 50px;
+        }
+
+        .inner-right .right-paragraph {
+            position: relative;
+            z-index: 2; /* keep paragraph above the button */
+            margin: 0 auto;
+        }
+
+        .inner-right .get-started {
+            position: absolute;
+            left: 50%;
+            top: 60%;
+            transform: translate(-50%, -50%);
+            z-index: 1; /* behind the paragraph */
+            padding: 12px 22px;
+            border-radius: 6px;
+            border: none;
+            background: #000000;
+            color: #73b4e8;
+            font-weight: 600;
+            cursor: pointer;
+            opacity: 0.95;
+        }
+
+        @media (max-width: 800px) {
+            .container-inner .inner-wrap {
+                flex-direction: column;
+            }
+        }
+        .container-inner{
+            height: 400px;
+            width: 800px;
+          
+        }
+        .Forth-container {
+            width: auto; 
+            height: 800px; 
+            background-color: white; 
+            border: 2px solid white;
+        }
+        .inner-box{
+            height: 100px;
+            width: 900px;
+            background-color: white;
+            border: 2px solid white;
+            margin-top: 50px;
+            margin-left: 200px;
+            
+        }
+        .fix-box{
+            height: 400px;
+            width: 900px;
+            border: 2px solid black;
+            margin-left: 200px;
+            margin-top: 100px;
+            display: flex;
+            gap: 20px;
+            border-radius: 10px;
+        }
+        .boxer{
+            height: 400px;
+            width: 290px;
+            gap: 10px;
+            
+        
+        }
+        .boxer2{
+            height: 470px;
+            width: 290px;
+            gap: 10px;
+            border: 2px solid black;
+            background-color: #043873;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            border-radius: 10px;
+            
+            position: relative;
+            transform: translateY(-30px);
+            
+          
+        }
+        .fire{
+            height: 100px;
+            width: 270px;
+            
+            margin-top: 10px;
+            margin-bottom: 90px;
+        }
+        .fire2{
+            height: 200px;
+            width: 270px;
+            
+            margin-bottom: 60px;
+            
+        }
+        .firebase{
+            height: 300px;
+            width: 270px;
+            border: 2px solid white;
+            margin-top: 50px;
+        }
+        .boxer3{
+            height: 300px;
+            width: 290px;
+            gap: 10px;
+            border: 2px solid white;
+            margin-top: 10px;
+        }
+        .boxer1{
+            height: 300px;
+            width: 290px;
+            gap: 10px;
+            border: 2px solid white;
+            margin-top: 10px;
+        }
+        .Try{
+            height: 300px;
+            width: auto;
+            border: 2px solid goldenrod;
+            display: flex;
+            
+            justify-content: center;
+            flex-direction: column;
+
+        }
+        .object{
+            height: 80px;
+            width: 600px;
+            border: 2px solid white;
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 350px;
+        }
+         .object1{
+            height: 80px;
+            width: 600px;
+            border: 2px solid rgb(1, 1, 1);
+            margin-top: 30px;
+            margin-left: 350px;
+            
+        }
+      .six{
+        height: 500px;
+        width: auto;
+        border: 2px solid white;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+         
+        
+      }
+    
+      .testimonial-card{
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        margin: 10px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 200px;
+        width: 200px;
+      }
+     .container4-inner{
+        border: 2px solid white;
+     }
+    .header2{
+        height: 100px;
+        width: 700px;
+        border: 2px solid white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 30px;
+        margin-left: 70px;
+      }
+      .testimonials{
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+      }
+      .testimonial-card.blue{
+        background: #4F9CF9;
+      }
+      .quote-icon{
+        font-size: 30px;
+        color: #043873;
+        margin-bottom: 10px;
+      }
+      .testimonial-text{
+        font-size: 14px;
+        color: white;
+        margin-bottom: 15px;
+      }
+      .testimonial-text2{
+        font-size: 14px;
+        color: black;
+        margin-bottom: 15px;
+      }
+      .author{
+        display: flex;
+        align-items: center;
+      }
+      .author-img{
+        border-radius: 50%;
+        margin-right: 10px;
+      }
+      .author-info h3{
+        margin: 0;
+        font-size: 16px;
+        color: #000;
+      }
+      .author-info p{
+        margin: 0;
+        font-size: 12px;
+        color: #666;
+      } 
+        .fotter{
+            height: 200px;
+            width: auto;
+           
+            background-color: #043873;
+            margin-top: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .footerX{
+            height: 150px;
+            width: 900px;
+            
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .infooter{
+            height: 150px;
+            width: 150px;
+            
+            background-color: #043873;
+        }
+        .infooter1{
+            height: 100px;
+            width: 200px;
+            border: 2px solid black;
+            background-color: #043873;
+            margin-left: 20px;
+        }
+        .infooter2{
+            height: 150px;
+            width: 200px;
+            border: 2px solid black;
+            background-color: #043873;
+            margin-left: 10px;
+        }
+        .text{
+            
+            margin-left: 40px;
+        }
+    </style>
+</head>
+
+<body>
+   
+
+    <div class="main-container">
+        <div class="navbar">
+
+            <div class="logo">
+                <h1>
+                    <img style="width: 20px; height: 20px;" src="img/Logo Icon.png" alt="">
+                    whitepace
+                </h1>
+            </div>
+            <div class="values">
+                <div class="product">
+                    Product
+                    <img src="img/Vector.png">
+                </div>
+                <div class="solution">
+                    Solution
+                    <img src="img/Vector.png">
+
+                </div>
+                <div class="resources">
+                    Resources
+                    <img src="img/Vector.png">
+
+                </div>
+                <div class="pricing">
+                    Pricing
+                    <img src="img/Vector.png">
+
+                </div>
+            </div>
+            <div class="login">
+                <button class="login-btn">Login</button>
+                <button class="Try-whitepace">Try whitepace Free
+                    <img src="img/Group 212.png" alt="">
+                </button>
+            </div>
+
+        </div>
+    <div class="first-page">
+            <div class="text">
+                <div>
+
+                    <h1>
+                        Get More Done with whitepace
+                    </h1>
+                </div>
+                <div>
+
+                    <h4>
+                        Project Management Software that enables your team to collaborate, plan,analyze and manage
+                        everyday tasks
+                    </h4>
+                </div>
+                <div>
+                    <button>
+                        Try whitepace Free
+                        <img src="img/Group 212.png" alt="">
+                    </button>
+                </div>
+            </div>
+            <div class="main-img">
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- New container  -->
+    <div class="second-container">
+        <div class="container-inner">
+                <div class="inner-wrap">
+                    <div class="inner-left">
+                        <div>
+                            <h1>Project</h1>
+                            <h1>Management</h1>
+                            
+                            <p style="max-width:360px; margin:0 auto;">images, videos, PDFs and audio files are supported. Create math expressions and diagrams directly from the app. Take photos with the mobile app and save them to a note.</p>
+                         <button class="Try-whitepace">Get Started
+                    <img src="img/Group 212.png" alt="">
+                </button>
+                        </div>
+                        
+                    </div>
+                     
+                    <div class="inner-right">
+                    
+                            
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+    <!-- End of new container -->
+     <div class="Third-container">
+        <div class="container-inner">
+                <div class="inner-wrap">
+                    <div class="inner-Right">
+                        <div>
+                            <h1 style="color: white;padding-top: 60px;">Use as Extension</h1>
+                            
+                            
+                            <p style="color: white; ">Use the web clipper extension, available on Chrome and Firefox, </p><p style="color: white; margin-bottom: 30px;">to save web pages or take screenshots as notes.</p>
+                         <button class="Try-whitepace" >Let's Go
+                    <img src="img/Group 212.png" alt="">
+                </button>
+                        </div>
+                        
+                    </div>
+                     
+                    <div class="inner-right">
+                    
+                            
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+    <!--new container-->
+    <div class="Forth-container">
+        <div class="inner-box">
+               <h1 style="display: flex;align-items: center;justify-content: center;">Choose Your Plan</h1>
+               <p style="margin-left: 50px;padding-top: 20px;">Whether you want to get organized, keep your personal life on track, or boost workplace productivity, Evernote has the right plan for you.</p>
+            </div>
+            <div class="fix-box">
+                <div class="boxer1">
+                     <div class="firebase">
+                        <h1 style="margin-bottom: 20px;">Free</h1>
+<h1 style="margin-bottom: 10px;">$0</h1>
+<p>Capture ideas and find them quickly</p>
+<p>Sync unlimited devices</p>
+<p>10 GB monthly uploads</p>
+<p>200 MB max. note size</p>
+<p>Customize Home dashboard and access extra widgets</p>
+<p>Connect primary Google Calendar account</p>
+<p>Add due dates, reminders, and notifications to your tasks</p>
+ 
+<button style="margin-top: 30px;">Get Started</button>
+                    </div>
+                </div>
+                <div class="boxer2">
+                    <div class="fire">
+                        <h1 style="color: white;margin-bottom: 5px;">Personal</h1>
+                        <h1 style="color: #FFE492;margin-bottom: 5px;">$11.99</h1>
+                        <p style="color: white;">Keep home and family on track</p>
+                    </div>
+                    <div class="fire2">
+                        <p>
+                            <ul style="color: white;margin-left: 5px;">
+                                Sync unlimited devices</li>
+                                10 GB monthly uploads</li>
+                                200 MB max. note size</li>
+                                Customize Home dashboard and access extra widgets</li>
+                                 Connect primary Google Calendar account</li>
+                                 Add due dates, reminders, and notifications to your tasks</li>
+                           <button style=" background-color: #4F9CF9;border-radius: 3px;height: 30px;width: auto;margin-top: 40px;">Get Started</button>
+                                </ul>
+                        </p>
+                         </div>
+                   
+                    
+                </div>
+                <div class="boxer3">
+                    <div class="firebase">
+                        <h1 style="margin-bottom: 20px;">Organization</h1>
+<h1 style="margin-bottom: 10px;">$49.99</h1>
+<p>Capture ideas and find them quickly</p>
+<p>Sync unlimited devices</p>
+<p>10 GB monthly uploads</p>
+<p>200 MB max. note size</p>
+<p>Customize Home dashboard and access extra widgets</p>
+<p>Connect primary Google Calendar account</p>
+<p>Add due dates, reminders, and notifications to your tasks</p>
+ 
+<button style="margin-top: 30px;">Get Started</button>
+                    </div>
+                </div>
+
+            </div>
+
+    </div>
+    <!--fifth container-->
+    <div class="Try">
+           <div class="object">
+            <h1 style="">Our sponsors</h1>
+           </div>
+              <div class="object1">
+                <img src="Screenshot 2025-10-11 234200.jpg" alt="apple">
+                <img src="slack.jpg" alt="">
+                <img src="microsoft.jpg" alt="">
+                <img src="google.jpg" alt="">
+                
+
+              </div>
+    </div>
+    <!--sixth container-->
+    <div class="six">
+           
+            
+     <div class="container4-inner">
+        <div class="header2">
+            <h1>What Our Clients Says</h1>
+        </div>
+
+        
+
+        <div class="testimonials">
+            <div class="testimonial-card">
+                <div class="quote-icon">"</div>
+                <div class="testimonial-text2">
+                    Whitepate is designed as a collaboration tool for businesses that is a full project management solution.
+                </div>
+                <div class="author">
+                    <img src="data:image/jpeg;base64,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" alt="Oberon Shaw" class="author-img">
+                    <div class="author-info">
+                    
+                        <h3>Oberon Shaw, MCH</h3>
+                        <p>Head of Talent Acquisition, North America</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="testimonial-card blue">
+                <div class="quote-icon">"</div>
+                <div class="testimonial-text">
+                    Whitepate is designed as a collaboration tool for businesses that is a full project management solution.
+                </div>
+                <div class="author">
+                    <img src="data:image/jpeg;base64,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" alt="Oberon Shaw" class="author-img">
+                    <div class="author-info">
+                        <h3 style="color: #043873;">Oberon Shaw, MCH</h3>
+                        <p style="color: white;">Head of Talent Acquisition, North America</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card blue">
+                <div class="quote-icon">"</div>
+                <div class="testimonial-text">
+                    Whitepate is designed as a collaboration tool for businesses that is a full project management solution.
+                </div>
+                <div class="author">
+                    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAJQAlAMBIgACEQEDEQH/xAAcAAABBQEBAQAAAAAAAAAAAAAEAAMFBgcCAQj/xAA+EAACAQMDAgQEAwYFAQkAAAABAgMABBEFEiEGMRMiQVEyYXGRBxRCFVKBobHBJGJy8PE0FiMlMzZDktHh/8QAGQEAAwEBAQAAAAAAAAAAAAAAAQIDAAQF/8QAJBEAAgICAgICAgMAAAAAAAAAAAECEQMhEjETQQQiUXEUMkL/2gAMAwEAAhEDEQA/AIvqCRr3qFYIjhEAXj596m00CAqjSvjj4Qe9N6Hp63OozahL8JwVHtTGt3MlxqotoSRGuRx29KHBN7KeWUUlEjNW0+OORjbcqGxUdHlpMHuPUVd7TTo4bZ5rgc9/kRiqzb2L3byTxJ5SSRiozio9HThnz0wnS9Xu9PIKyNIo9CcGrfo/WMNwojuMhuxqiBSGZWHY1ysYBzjHPcUnMpL48WbHbzQXkeVYEGk8CRRsqLjisvsdTu7HzQyb1H6T3qZn6/isrHM0e+4Yf93ETgn5n5VSMk9HJPFKBMabZzwatLKfhY8VJ6jqTWk0SlG2scZ9qxPU+r9S1VZfFuZguHwqHauQO2B/eo0aw/5lPDmkBG0bt57c5plARu3s+jm2SICwGD70Pd23jWzxJwCPSs86N6p1C/8AF0+4mWUxxb4XI8xx3BrQ7O4AsUkl745rAaa2M2Fs1np0kT+gNB9PAA3XPqam4Jo7qEshyKbis0h8QxgDdzx60K/BuX5K/pa7tbuc1zpo267OB7Ubp9nLDqk8jjCtyKFsF/8AHpse1KPYzYgjXp+f015p80i6tcAsSoFOWgxr8w/y1zpoB1i549KwaPV6gUlgc8MRXlV+6QrdTD/PSrWHhEbhu3sbYqx5Oym7p1spPzbLkM4rlYv2my8HYCuSPlXHVU6vHBBDggEs2PTHFdC2QquwqTWDqMRgiBG9tvNFKp0rTo4xyzZHaofQot00RA7NzmrLvilu7eOXkYJINZqwqVFSRG5L8se9IxE54q0anBaRxArtLFSx4qFihbfHvUgMfb0rlnjadno4s8ZIBjs5ygcAlO9UHWbue51eY/GUfw0XHoDjituvZYYNMCxRjxPhHFY9eWjQ9TXC+GwTxQ48vbPIP3p4x47ZCeTyaRM2PQuqXiq5MaMQG2s3I+tezfhrriudqQ49w9X+xmFvDuuZAqqo3yMcAVLW2oWLuqC8jd34RQ3JqMc0i0sMCidLdMan0vqNpf3pheF5lhkVTkqH4z98fetaubTfaGJOMiqdqHUOiPDJDFqUDSMpwC3AI+f1FGab1Yqqi3WRkd6rGVrZy5YU/qTmnWz2Vo6HkjJBrnSdQe5klVxjacc0Vaahb3sfkZeacS0RC7RgDd3p/wBEb3s6SaJ3KAgsO9Crp6R3RnX4jQdpYzW2pSS7iUbtTlnqDyag9u4O30oWg010CWtrImsySMPKR3oWwTGuXJ/ymrD4kTTFBjeBQ62Ucc7Tr3YUrQVIo19/1cv+qlUlf6VO93IyKME5pUKKKSIrTruODTnVRiTn71WwXlk3S5zRrlg+1T5a8jjy9Mp6LeJW2w/TrhYdo9qmLS1NwUuM/CCKrqgq/wAqsen30QiWLP6aeMrZHLi47RE+eTWrZG3eGAc59atEmmpdGDwztUeY1B6hPHHfRhFI2juORzUjBfMtkzRk7gpApnT0RqSXJHc1qinbK+8buBVb1bS0ukjeQgrFJlZcksPN8P0+VNfmbyfLySEt6DNTJZH0hoGXzFOM9s/80mXG5Irgy8G79i1fRRqenHwJ9j7eOeQfcH0NVbpbpvUdO6rtJb2UzQKScs7En+f86ktD6otnZIJyY3Ztu1j8JzjBrvqK8u9RcwWdtJaQxvg3LMqNIB3AywGPrmuaMpR+p3OEZuwfVugln6g1CeSTau9nTBJ4PIz9K9t7c29nBAWL+HGqZPrgVIabrN5Y2UltqKeJ4zBbWcspaTeTwcE5wPWnZrQbMrTOUqFjBRb0R9vdXFo26CRl+Wan9L6umiIW6Vse47GoOWBl7imQpFFTaNLFCRpFprdpdAYcZNFJDCW8VMbiO4rK1LxtmNih9wakbHqK9tGCyZdB7U3NHPL4zX9S6pZyLqTT7jtI5FcRXMv7QeF1OwDg0JpPU9tckLIdrHjmplDbTNujdSffNN30Raa7QAdUiDEN3BxSpu40ONpnYZ5OeDSobNSKEEDvmukiIfK1zyGGKcjkKtSI72dlM8GuVUxtlDzTpkVjSjAaTFHoF3oayWfzCn1uDFGBjPyp7wRuPamLtre1iMt1KkcY9WPf6UVLYsoLjQzErA9jt9KK6hvItJ6cnn3hZ/BKxZPJcjjH+/Sqrf8AVcUKsmnwszekknA+oFU7VL261GcSXc8krjtk9h8h2FXjyfZyZOCpRJnUW0/WU/N6fdx2163M1vJ5QzepB96Fi6iurW2az1CJbhcY2y+bb9KruODnuDXPmPJzSeNdMPmfosP7fvLjUobuLbE1uAI1UeUce1WSz65njIW+tllX96I7T9jVJ09MoXA7mjTGcZIPyp+ERVkkt2aLZdS6TfHaZzC/7swx/PtUoYEkj3Rsrr7qc1k4U4zjGPWnotRubLa1rPJEw/dbFTeJPotH5D9mjSQ4JxQsiEGmtC1VtQ09ZJiPHU7XwPi9jUgdkgz61zSTTO6ErVgOz1HcU/a6peWr5Ryw+ZrqZVQcUM6gjigm0GUIy7LFD1fKIwHV93ypVWdp9q9pubI/x4BqAbsYrrw9zYxQcGqQOfMwBo+3uIZG4YVRpm5JiW357V6iFZM+1GxNGz4DV7JGByvNCzV7IjXNQbTdNubtfjQAJnnzEgD+tZ/cXk923iTytI57ljmrL+IMxSytrfOPEkLH+Hb+tUmOfbwe/wDSr41o487+1D8oOM96ZCAHPrT3iKyj6iutvHaqESJljPiuOcg/el4aeFkMd/t6Yom4XbMSe5wRTfGPvWMSOnRf4VCPmaJkzgBiTjtn0pux4so/pSkkweawDx32AMfg9RQMrhpuD5fevZrjaCCNwNBq+WPv7VjFq6VvvBvVgcnw522n6nsfvirrJG8P0rLLWVklSRcqynIHtWsWN3+0NOguSuC68jHqDg/0rnzRrZ2/Fn/kYzv75rhoyBRmY1PmxXpCnlTXO+jsTfsjSSDjmvKPeDLZxSoUG0UwK4p6O4ljPBIoswrXhgWu88k7ttTnVgM5qe02W6u5UXBCk96G0vTEcBmUGrbpdkkRQqlTa2P5GkZX+JNwidQtakj/AAsSoVx8RZQxOfoR9qpjsudyHKn3PIqwdVO0/Ump3DOro9y5w57gHAxj5CoS58IjKDn5dqqtIi227O433L3o6J96BveodXKrRlpKQCp9ORRMdXhAdSASSMf7+9NRyHw3XgAnJFd3R4DexxQgZvNwaxiYtGxaJ9KZnf514jbLZOR8Ir2zv47OQzNbQzyD4PGUsqn325wT9cj5VgBNroU9zai4uJVto5VJthIPNcNjOFHtx8R4+tQcT7WJA5NG6jqlzfzNNcSPI7d2Y5/4oAAgn0oGC4nAJJGQOTWhdB3huNMmtfEDtC5KjtgN6ffP3rO4G5AADAfp9P41YOm72Sz1SCcLGI3IikwCC244/rilnHlErhnwkmaHNHmmcspxkU/JcL7UK8obtiuPiz0+SHRdD1HNKhGyT3FeUTWgHbS20R4deFMV1WeWWvQYFa3U/KpHV7uPStKur7ODBCzj5nHH86j9FBFquPaoD8Sb9oNEW0z/ANTICef0rz/XbQ9gZl9w7NIzPje7FmJ9SaBmJyVK7T7UZvc5zIVHsoFNvGZBhpSR6niqCA80LQGNX/WgcY9iKchWSSaNII3kdjtCqMkn2oi+uRdXHiOiKyqsahcgAKMCpz8PPDPU8JkPwRsy8evb+9ZukNGPJ0WDpjoAzRifqMvGp+G0RsMf9RHb6CrxPofSrwQqul6ZGoGG3W205+tNvcQOxV2wMY3HuaUmova2oEd/ZwGM5Xx496H68iuR5G2dywxSKZ1n0fo9np0+oaXfeD4S5aAvuQn0VSfMD7ZyKzvAbynvV8/ELXY76yt7ZLuyu5Xk3yvbDG3HoR7Entn0qhn3/jXTjutnJlUVLR6sJUbmqTg09p+lNSvtnFvcxhjjsDx/cVGKZH8qoz8+gq29M6zFpHT+sade2YuDfbdqsfIPQ7iP7UxIp0AjYgMJD8lNHWzqjjbFKSvIAcZ+tEKkUC7YgB/em5G3f1zRCaFY3Ud/Yx3KZ8wwwYYIYcHiltx60R+GNkdT0O6EyErDMVSQjuCob+JBNTL9OsbaR1J3KeK5ZQpnfDPGtlcz869qWt+nLqaIPyP4UqWinliAbVP6h965KKfUVQRqt8G4NFR6vfMnlHPyroo882PRYl/Jgn0FUj8YFY2VgUXyrM2Tj1xV06XDzaVGz8EqM131D09Brel3FjMceIMq/qjjsaC7FbPnYtXqyHI+tWx/w26p3yKLBGRP/dEy7W+nrUVP01dWl14F/JDAwGSN241SwAtlpc96N0Bj2Z4eSQL6+3fvxXBd9Ou82t2CwXKyocYyO2K41OBbS6e2gmZ41AIYjGcjNCBKwb2ScfUOsqfJqEwz8xTMMGp61fCONLi8uGOAOWP/AOChwuBn29q0T8PL+NNKkgiutQ8RJMywQKNpDE4wQpb0PrSyfFWh8cXN02E6F+GEDhItYvJPzWAzwWhUCNT+8xB/32q0r+HHS9rh/wAtLIy/vTsR9s08t3cwxgwrFp9tnLM//mP88dyfrXc95ujEvisYcZBYYGPfFQ8jbOrwRSMw6t05NH1VktwwtZMtBk+gOCO/oQf9iq9JLncc8n0qR1+9h1XUYntZDI5Xwzv4Gc47n09f40GbW3heMXF5G8hYKVtj4gXPqzduPbmulPRxSq9AqysFOO3Y5qc6Y6V1bqWcCyhMdt+u7lBEa/T94/IfyrUOk+i9Asrb8xLZ/m5xyJLk7vsvYfapH/tPFaXTW6qqqnAUDAH8KXkCiV6c0WDQNJjsLZmKRr8bd3J5LfUmi/DxbyL7mohOp7d+5H3pxOorJm27xn60tmol7ZVWFRgCvaEju0lUOhBBpUDUfN35jLEVI2VwsaZYUM1gyyDyOAT6iizAeEUcE47VQxs3SkofS42HYqKmxg1XOkykWlRoXAIUetT8c0ZYDxF+9I+zMKkH+Hb6ViHWO5tdkwuQBW5SAG3bac8Vmt/oa3mszF1P3oxMZPq21tQkYA4wv9BQwAxU31bZpYdQ3VtGMKm3Gf8ASKhzTmPYJPAmSUDPhsHAz3xzj6U5Y6tdWN891aSeCzsSyLwrDOcfShpjsTHq3amADWe+zJtbRqmkdV6ZfRCS5lhtZckytcNvI/0+lVrqzq19RD2OnNItnnzSufPL/wDQqocqQfaiMAgEdvSpxxpOy0s8pRpjarnGSTin44uMHhSMGmwMU7Ew7MaqRPoDpO6/O9MWl0Dkvbjd8mHDD7g1nPUN5NDrdwqAnGKt/wCE1x4vStxbE5NvM4+eG839S1VXqBR+3boY54qdbCiI/bkq8FDnOKmtLs5LorNlhu54quXkAU5x+qtE6bjX8nFx6UGOWrSYdljGpJ4pUXaDEC0qAlgyaXabyPDyB70zqOhacYi5t13e+BSpUibHIyw0+Hw2HmABwOadeyjQBleQH60qVawjM+oXNvFtjkOPnQdjcyyTF2bLE8mlSqyIszj8Qf8A1XeH1Kxk/wDwWq2O9KlTBGpzmUA+grgUqVEwj2NO23KMD+ntSpVjHdcMeaVKsY1P8FZWLaxET5BHG2Pnkj+1AdQjHUd1j5V5SpH2FEVecrz+9WhdNgfkITj0pUqWQxabZj4Q5r2lSoCn/9k=" alt="Oberon Shaw" class="author-img">
+                    <div class="author-info">
+                        <h3 style="color: #043873;">Oberon Shaw, MCH</h3>
+                        <p style="color: white;">Head of Talent Acquisition, North America</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+          
+    </div>
+    </div>
+    <!--footer-->
+    <div class="fotter">
+        <div class="footerX">
+            <div class="infooter">
+                <h1 style="color: white; font-size: 20px;margin-top: 10px;">whitepace</h1>
+                <p style="color: white; font-size: 15px; margin-top: 20px;">whitepace was created for the new ways we live and work. We make a better workspace around the world</p>
+            </div>
+            <div class="infooter">
+                <h3 style="color: white; font-size: 20px; margin-top: 20px;">Product</h3>
+                <p style="color: white; font-size: 15px; margin-top: 10px;">Overview</p>
+                <p style="color: white; font-size: 15px; margin-top: 10px;">Pricing</p>
+                <p style="color: white; font-size: 15px; margin-top: 10px;">Customer stories</p>
+               
+            </div>
+            <div class="infooter">
+                <h3 style="color: white; font-size: 20px; margin-top: 20px;">Resources</h3>
+                <p style="color: white; font-size: 15px; margin-top: 10px;">Blog</p>
+                <p style="color: white; font-size: 15px; margin-top: 10px;">Guides & tutorial</p>
+                <p style="color: white; font-size: 15px; margin-top: 10px;">Help center</p>
+               
+            </div>
+            <div class="infooter">
+                <h3 style="color: white; font-size: 20px; margin-top: 20px;">Company</h3>
+                <p style="color: white; font-size: 15px; margin-top: 10px;">About us</p>
+                <p style="color: white; font-size: 15px; margin-top: 10px;">Careers</p>
+                <p style="color: white; font-size: 15px; margin-top: 10px;">Media kit</p>
+            </div>
+            <div class="infooter">
+                <h2 style="color: white; font-size: 20px; margin-top: 20px;">Try It Today</h2>
+                <p style="color: white; font-size: 15px; margin-top: 10px;">Get started for free.
+Add your whole team as your needs grow.</p>
+                <button style=" background-color: #4F9CF9;border-radius: 5px;height: 30px;width: auto;margin-top: 10px;">Start Today -></button>
+                 </div>
+        </div>
+
+    </div>
+
+
+
+    
